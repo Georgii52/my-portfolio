@@ -18,7 +18,7 @@ window.CV = {
     location: "Chișinău, Moldova",
     lede: "Trained as an anaesthesiologist. Now I keep production systems alive — payments, infrastructure, incident response and the interfaces on top.",
     summary:
-      "Two years of commercial full-stack work on TypeScript, React and Next.js. Right now I run payments, backend and infrastructure for a network of 100+ power-bank rental stations, and build internal tools and AI products for a startup. Before that I led a three-person frontend team: architecture, task distribution, code review.",
+      "Two+ years of commercial full-stack work on TypeScript, React and Next.js. Right now I run payments, backend and infrastructure for a network of 100+ power-bank rental stations, and build internal tools and AI products for a startup. Before that I led a three-person frontend team: architecture, task distribution, code review.",
     origin: {
       label: "Before code",
       text: "MD from Moscow State University of Medicine and Dentistry, then a residency in anaesthesiology and critical care. Watching vital signs, acting fast when they drop, writing it all down — the same job I do for servers now.",
@@ -32,6 +32,7 @@ window.CV = {
       contact: "Contact",
       now: "now",
       writeMe: "Write to me",
+      visit: "Visit",
       cv: "Download CV (PDF)",
       years: "years in production",
       stations: "stations kept online",
@@ -41,6 +42,7 @@ window.CV = {
     jobs: [
       {
         co: "GetEnergy",
+        links: ["https://cdb.getenergy.energy/H5/#/"],
         role: "Full-stack engineer",
         period: "Jul 2026 — now",
         place: "Cyprus · remote",
@@ -53,6 +55,20 @@ window.CV = {
           "Built station monitoring that tells “offline”, “silent” and “failed to deliver” apart, with auto-reboot of frozen screens.",
           "New merchant cabinet on Next.js: ad campaigns for station screens, moderation, map. Mobile bundle cut from 18.3 MB to 4.5 MB.",
         ],
+      },
+      {
+        co: "Freelance",
+        role: "Full-stack developer",
+        period: "Jun 2026 — now",
+        place: "Chișinău",
+        stack: "SvelteKit, Next.js 16, TypeScript, Sanity CMS, Tailwind 4, Vercel",
+        intro: "Client websites, built alone end to end: architecture, content model, Figma to pixel-accurate responsive components, delivery.",
+        sites: [
+          { name: "Kvint", url: "https://kvint.md", text: "Corporate website for a Moldovan wine and brandy producer. SvelteKit, typed Sanity schemas — the client edits the catalogue without a developer." },
+          { name: "Kvint Market", url: "https://kvint-market.com", text: "The producer's online store on the same stack and the same Sanity: price variants, 33 retail stores, redirects from the old CMS." },
+          { name: "cas.a studio", url: "https://www.cas-a.studio", text: "Website for a house design studio: Next.js 16 and Sanity, three languages, live chat with managers through Telegram." },
+        ],
+        points: [],
       },
       {
         co: "Bankai",
@@ -68,18 +84,6 @@ window.CV = {
         ],
       },
       {
-        co: "Freelance",
-        role: "Full-stack developer",
-        period: "Jun 2026 — now",
-        place: "Chișinău",
-        stack: "SvelteKit, TypeScript, Sanity CMS",
-        intro: "Kvint — corporate website for a Moldovan wine and brandy producer. Sole developer: architecture, content model, delivery.",
-        points: [
-          "Figma to a responsive, pixel-accurate component system, with care for type and motion.",
-          "Typed Sanity schemas and GROQ, so the client edits the catalogue without a developer.",
-        ],
-      },
-      {
         co: "ANSARA",
         role: "Team lead, frontend",
         period: "Oct 2025 — May 2026",
@@ -92,6 +96,7 @@ window.CV = {
       },
       {
         co: "LAYOUT",
+        links: ["https://layout.agency"],
         role: "Frontend developer",
         period: "Jun 2025 — Oct 2025",
         place: "Chișinău",
@@ -177,7 +182,7 @@ window.CV = {
     location: "Кишинёв, Молдова",
     lede: "По образованию анестезиолог. Теперь держу в живых продакшен: платежи, инфраструктура, разбор инцидентов и интерфейсы поверх всего этого.",
     summary:
-      "Два года коммерческой full-stack разработки на TypeScript, React и Next.js. Сейчас веду платежи, бэкенд и инфраструктуру сети из 100+ станций аренды пауэрбанков и делаю внутренние инструменты и AI-продукты для стартапа. До этого руководил фронтенд-командой из трёх человек: архитектура, распределение задач, код-ревью.",
+      "Больше двух лет коммерческой full-stack разработки на TypeScript, React и Next.js. Сейчас веду платежи, бэкенд и инфраструктуру сети из 100+ станций аренды пауэрбанков и делаю внутренние инструменты и AI-продукты для стартапа. До этого руководил фронтенд-командой из трёх человек: архитектура, распределение задач, код-ревью.",
     origin: {
       label: "До кода",
       text: "Лечфак МГМСУ, затем ординатура по анестезиологии и реаниматологии. Следить за показателями, быстро действовать, когда они падают, и всё записывать — та же работа, что я сейчас делаю с серверами.",
@@ -191,6 +196,7 @@ window.CV = {
       contact: "Контакты",
       now: "сейчас",
       writeMe: "Написать мне",
+      visit: "Сайт",
       cv: "Скачать резюме (PDF)",
       years: "года в продакшене",
       stations: "станций на связи",
@@ -200,6 +206,7 @@ window.CV = {
     jobs: [
       {
         co: "GetEnergy",
+        links: ["https://cdb.getenergy.energy/H5/#/"],
         role: "Full-stack инженер",
         period: "июль 2026 — сейчас",
         place: "Кипр · удалённо",
@@ -212,6 +219,20 @@ window.CV = {
           "Сделал мониторинг станций, который различает «офлайн», «молчит» и «не доставил», с автоперезагрузкой зависших экранов.",
           "Новый кабинет мерчанта на Next.js: реклама на экранах станций, модерация, карта. Мобильная сборка ужалась с 18,3 до 4,5 МБ.",
         ],
+      },
+      {
+        co: "Фриланс",
+        role: "Full-stack разработчик",
+        period: "июнь 2026 — сейчас",
+        place: "Кишинёв",
+        stack: "SvelteKit, Next.js 16, TypeScript, Sanity CMS, Tailwind 4, Vercel",
+        intro: "Сайты для клиентов, целиком в одиночку: архитектура, модель контента, вёрстка из Figma до пикселя, сдача.",
+        sites: [
+          { name: "Kvint", url: "https://kvint.md", text: "Корпоративный сайт молдавского производителя вина и коньяка. SvelteKit, типизированные схемы Sanity — клиент правит каталог без разработчика." },
+          { name: "Kvint Market", url: "https://kvint-market.com", text: "Интернет-магазин того же производителя на том же стеке и общем Sanity: варианты цен, 33 магазина, редиректы со старой CMS." },
+          { name: "cas.a studio", url: "https://www.cas-a.studio", text: "Сайт студии дизайн-проектов домов: Next.js 16 и Sanity, три языка, живой чат с менеджерами через Telegram." },
+        ],
+        points: [],
       },
       {
         co: "Bankai",
@@ -227,18 +248,6 @@ window.CV = {
         ],
       },
       {
-        co: "Фриланс",
-        role: "Full-stack разработчик",
-        period: "июнь 2026 — сейчас",
-        place: "Кишинёв",
-        stack: "SvelteKit, TypeScript, Sanity CMS",
-        intro: "Kvint — корпоративный сайт молдавского производителя вина и коньяка. Один на проекте: архитектура, модель контента, сдача.",
-        points: [
-          "Из Figma — в адаптивную систему компонентов до пикселя, с вниманием к типографике и анимации.",
-          "Типизированные схемы Sanity и GROQ: клиент правит каталог без разработчика.",
-        ],
-      },
-      {
         co: "ANSARA",
         role: "Тимлид, фронтенд",
         period: "окт. 2025 — май 2026",
@@ -251,6 +260,7 @@ window.CV = {
       },
       {
         co: "LAYOUT",
+        links: ["https://layout.agency"],
         role: "Фронтенд-разработчик",
         period: "июнь 2025 — окт. 2025",
         place: "Кишинёв",
