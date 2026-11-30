@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgii Momdzhi — Full-stack engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,300..700&family=Commissioner:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* C · Poster — кобальт, огромное имя антиквой, вращающийся штамп «врач → инженер» */
+  :root{
+    --cobalt:#1E2BCB; --deep:#0A0F52; --paper:#F1EEFF; --pink:#FF9CCB; --soft:rgba(241,238,255,.68); --rule:rgba(30,43,203,.22);
+    --serif:"Literata",Georgia,serif; --sans:"Commissioner",system-ui,sans-serif;
+    --pad:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font:400 17px/1.55 var(--sans);background:var(--paper);color:var(--deep)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+  .cap{font:500 12.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+
+  .hero{background:var(--cobalt);color:var(--paper);min-height:100svh;padding:22px var(--pad) clamp(32px,6vw,72px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .lang{display:flex;gap:4px}
+  .lang button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;font:500 12.5px var(--sans);letter-spacing:.1em;border:1px solid var(--soft)}
+  .lang button[aria-pressed=true]{background:var(--paper);color:var(--cobalt);border-color:var(--paper)}
+  .name{margin:auto 0 0;font:italic 300 clamp(64px,15.5vw,250px)/.86 var(--serif);letter-spacing:-.045em;font-variation-settings:"opsz" 72}
+  .name span{display:block}
+  .name span + span{padding-left:clamp(28px,12vw,220px);font-style:normal;font-weight:500}
+  .under{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:clamp(24px,4vw,48px);flex-wrap:wrap}
+  .under p{margin:0;max-width:36ch;font-size:clamp(17px,1.6vw,21px);line-height:1.45}
+  .under .cap{color:var(--soft);text-align:right}
+
+  /* сигнатура: штамп */
+  .stamp{position:absolute;right:clamp(16px,6vw,110px);top:clamp(90px,16vh,200px);width:clamp(120px,15vw,200px);aspect-ratio:1;color:var(--deep)}
+  .stamp .disc{position:absolute;inset:0;border-radius:50%;background:var(--pink)}
+  .stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
+  .stamp text{font:600 10.6px var(--sans);letter-spacing:.18em;text-transform:uppercase;fill:var(--deep)}
+  .stamp .mid{position:absolute;inset:0;display:grid;place-items:center;font:italic 500 clamp(15px,1.7vw,24px)/1 var(--serif);white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .wrap{padding:0 var(--pad);max-width:1400px;margin:0 auto}
+  section{padding-top:clamp(72px,10vw,140px)}
+  .sh{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:2px solid var(--deep);padding-bottom:12px}
+  .sh h2{font:italic 400 clamp(36px,5vw,68px)/1 var(--serif);letter-spacing:-.03em;margin:0}
+  .sh .cap{color:var(--cobalt)}
+
+  .summary{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(24px,5vw,80px);padding-top:clamp(56px,8vw,110px)}
+  .summary p{margin:0}
+  .summary .big{font:400 clamp(22px,2.4vw,32px)/1.3 var(--serif);letter-spacing:-.01em}
+
+  details{border-bottom:1px solid var(--rule)}
+  summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(150px,220px) 1fr auto;gap:8px 32px;align-items:baseline;padding:24px 0}
+  summary::-webkit-details-marker{display:none}
+  summary .t{font:400 clamp(28px,3.6vw,48px)/1.05 var(--serif);letter-spacing:-.025em;transition:color .2s,transform .25s}
+  summary .t em{font-weight:300;color:var(--cobalt);font-size:.5em;letter-spacing:0;display:inline-block;margin-left:10px;vertical-align:middle}
+  summary .when{color:var(--cobalt)}
+  summary .pm{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--deep);display:grid;place-items:center;font:400 20px/1 var(--sans);transition:transform .25s,background .2s}
+  details[open] summary .pm{transform:rotate(45deg);background:var(--pink);border-color:var(--pink)}
+  summary:hover .t{color:var(--cobalt);transform:translateX(6px)}
+  .body{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:8px 32px;padding:0 0 30px}
+  .body > div{max-width:70ch}
+  .body p{margin:0 0 10px}
+  .body ul{margin:0;padding-left:20px}
+  .body li{margin:6px 0}
+  .body li::marker{color:var(--cobalt)}
+  .body .stack{margin-top:14px;font-size:14px;color:var(--cobalt)}
+  .now{background:var(--pink);color:var(--deep);border-radius:999px;padding:1px 8px}
+
+  .origin{margin-top:clamp(72px,10vw,140px);background:var(--deep);color:var(--paper);border-radius:28px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:auto 1fr;gap:20px clamp(24px,5vw,72px);align-items:start}
+  .origin .cap{color:var(--pink)}
+  .origin p{margin:0;font:300 clamp(22px,2.6vw,34px)/1.3 var(--serif)}
+  .origin small{display:block;margin-top:18px;color:var(--soft);font:400 15px/1.5 var(--sans)}
+
+  .skills{columns:2 340px;column-gap:56px;padding-top:24px}
+  .skills p{break-inside:avoid;margin:0 0 18px}
+  .skills b{display:block;font:italic 500 22px/1.2 var(--serif);color:var(--cobalt);margin-bottom:2px}
+
+  footer{margin-top:clamp(72px,10vw,140px);background:var(--cobalt);color:var(--paper);padding:clamp(48px,8vw,110px) var(--pad) 32px}
+  footer .cap{color:var(--pink)}
+  footer .mail{display:inline-block;margin-top:14px;font:italic 300 clamp(30px,7vw,110px)/1 var(--serif);letter-spacing:-.035em;text-decoration:none;overflow-wrap:anywhere}
+  footer .mail:hover{color:var(--pink)}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(40px,6vw,80px);padding-top:20px;border-top:1px solid var(--soft);color:var(--soft)}
+  footer .row a{text-decoration:none}
+  footer .row a:hover{color:var(--paper)}
+
+  @media (max-width:760px){
+    body{font-size:16px}
+    .hero{min-height:88svh}
+    .stamp{top:92px;right:20px;width:116px}
+    .stamp text{font-size:11.5px}
+    .under .cap{text-align:left}
+    .summary,.origin{grid-template-columns:1fr}
+    summary{grid-template-columns:1fr auto;padding:20px 0}
+    summary .when{grid-column:1/-1;order:-1}
+    summary .t em{display:block;margin:6px 0 0;font-size:.55em}
+    .body{grid-template-columns:1fr}
+    .body > span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="content.js"></script>
+<script>
+const app = document.getElementById("app");
+function render(l){
+  const t = CV[l], c = CV.contacts, L = t.labels, ru = l==="ru";
+  cvSetLang(l);
+  document.title = `${t.name} — ${t.role}`;
+  const ring = ru ? "анестезиолог · инженер · анестезиолог · инженер · " : "anaesthesiologist · engineer · anaesthesiologist · engineer · ";
+  const now = s => esc(s).replace(/(now|сейчас)$/,'<span class="now">$1</span>');
+  app.innerHTML = `
+  <header class="hero">
+    <div class="bar">
+      <span class="cap">${esc(t.role)} · ${esc(t.location)}</span>
+      <div class="lang" role="group" aria-label="Language">
+        <button aria-pressed="${l==="en"}" data-l="en">EN</button><button aria-pressed="${l==="ru"}" data-l="ru">RU</button>
+      </div>
+    </div>
+    <div class="stamp" aria-hidden="true">
+      <div class="disc"></div>
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#circ" textLength="488">${ring}</textPath></text></svg>
+      <div class="mid">MD → dev</div>
+    </div>
+    <h1 class="name"><span>${esc(t.first)}</span><span>${esc(t.last)}</span></h1>
+    <div class="under">
+      <p>${esc(t.lede)}</p>
+      <span class="cap">${esc(t.stackLine).replace(/ · /g,"<br>")}</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="summary">
+      <span class="cap" style="color:var(--cobalt)">${ru?"Коротко":"In short"}</span>
+      <p class="big">${esc(t.summary)}</p>
+    </div>
+
+    <section>
+      <div class="sh"><h2>${esc(L.experience)}</h2><span class="cap">${ru?"нажмите, чтобы раскрыть":"tap to open"}</span></div>
+      ${t.jobs.map((j,i)=>`
+        <details ${i===0?"open":""}>
+          <summary>
+            <span class="when cap">${now(j.period)}</span>
+            <span class="t">${esc(j.co)}<em>${esc(j.role)}</em></span>
+            <span class="pm" aria-hidden="true">+</span>
+          </summary>
+          <div class="body"><span class="cap" style="opacity:.6">${esc(j.place)}</span>
+            <div><p>${esc(j.intro)}</p>${j.points.length?`<ul>${j.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}<div class="stack">${esc(j.stack)}</div></div>
+          </div>
+        </details>`).join("")}
+    </section>
+
+    <section>
+      <div class="sh"><h2>${esc(L.projects)}</h2><span class="cap">${t.projects.length}</span></div>
+      ${t.projects.map(p=>`
+        <details>
+          <summary>
+            <span class="when cap">${esc(p.tag)}</span>
+            <span class="t">${esc(p.name)}</span>
+            <span class="pm" aria-hidden="true">+</span>
+          </summary>
+          <div class="body"><span></span><div><p>${esc(p.text)}</p><div class="stack">${esc(p.stack)}</div></div></div>
+        </details>`).join("")}
+    </section>
+
+    <div class="origin">
+      <span class="cap">${esc(t.origin.label)}</span>
+      <div><p>${esc(t.origin.text)}</p>
+        <small>${t.education.map(e=>`${esc(e.what)} — ${esc(e.where)}, ${esc(e.period)}`).join("<br>")}</small></div>
+    </div>
+
+    <section>
+      <div class="sh"><h2>${esc(L.skills)}</h2><span class="cap">${t.languages.map(x=>`${esc(x.name)} ${esc(x.level)}`).join(" · ")}</span></div>
+      <div class="skills">${t.skills.map(s=>`<p><b>${esc(s.group)}</b>${esc(s.items)}</p>`).join("")}</div>
+    </section>
+  </div>
+
+  <footer>
+    <span class="cap">${esc(L.writeMe)}</span><br>
+    <a class="mail" href="mailto:${c.email}">${c.email}</a>
+    <div class="row cap">
+      <a href="https://github.com/${c.github}">GitHub ↗</a>
+      <a href="https://t.me/${c.telegram}">Telegram ↗</a>
+      <span>© 2026 ${esc(t.name)}</span>
+    </div>
+  </footer>`;
+  app.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>render(b.dataset.l));
+}
+render(cvLang());
+</script>
+</body>
+</html>

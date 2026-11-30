@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgii Momdzhi — Full-stack engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* B · git log — карьера как история коммитов, медицина = initial commit */
+  :root{
+    --bg:#ECEEF3; --surface:#FFFFFF; --ink:#10131F; --muted:#5C6276; --line:#D3D7E1;
+    --add:#0F7A57; --add-bg:#E3F4EC; --accent:#4433F0;
+    --display:"Unbounded",system-ui,sans-serif; --body:"Onest",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .mono{font-family:var(--mono);font-size:13px}
+
+  .layout{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:clamp(32px,5vw,80px);max-width:1320px;margin:0 auto;padding:clamp(20px,4vw,56px)}
+  aside{position:sticky;top:clamp(20px,4vw,56px);align-self:start;display:flex;flex-direction:column;gap:22px}
+  .lang{display:inline-flex;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:3px;align-self:flex-start}
+  .lang button{all:unset;cursor:pointer;padding:5px 11px;border-radius:5px;font:500 12px var(--mono);color:var(--muted)}
+  .lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+  h1{font:800 clamp(34px,4.2vw,54px)/1 var(--display);letter-spacing:-.035em;margin:0}
+  .branch{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--accent)}
+  .branch::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(68,51,240,.15)}
+  .lede{font-size:19px;line-height:1.45;margin:0}
+  .summary{color:var(--muted);margin:0;font-size:15px}
+  .contacts{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .contacts a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;font:400 14px var(--mono)}
+  .contacts a span:first-child{color:var(--muted)}
+  .contacts a:hover span:last-child{color:var(--accent)}
+
+  main h2{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 18px}
+  main section + section{margin-top:72px}
+  .cmd{font:400 14px var(--mono);color:var(--muted);margin-bottom:22px}
+  .cmd b{color:var(--ink);font-weight:500}
+
+  /* сигнатура: граф */
+  .log{position:relative;padding-left:44px}
+  .log::before{content:"";position:absolute;left:11px;top:14px;bottom:40px;width:2px;background:var(--line)}
+  .commit{position:relative;margin-bottom:22px}
+  .commit::before{content:"";position:absolute;left:-40px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:2.5px solid var(--ink)}
+  .commit.head::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(68,51,240,.15)}
+  .commit.root::before{border-radius:3px;background:var(--ink)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .card .head{padding:16px 20px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+  .card h3{font:600 20px/1.2 var(--display);letter-spacing:-.02em;margin:0}
+  .refs{display:flex;gap:6px;flex-wrap:wrap}
+  .ref{font:500 11.5px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .ref.h{border-color:var(--accent);color:var(--accent)}
+  .meta{width:100%;font:400 13px/1.5 var(--mono);color:var(--muted)}
+  .msg{padding:0 20px 14px;margin:0;max-width:70ch}
+  .diff{margin:0;padding:8px 0;list-style:none;border-top:1px solid var(--line);font-size:15px}
+  .diff li{display:grid;grid-template-columns:34px 1fr;padding:5px 20px 5px 0;background:var(--add-bg)}
+  .diff li::before{content:"+";font:500 14px var(--mono);color:var(--add);text-align:center}
+  .diff li + li{border-top:1px solid #fff}
+  .stack{border-top:1px solid var(--line);padding:10px 20px;font:400 12.5px/1.5 var(--mono);color:var(--muted)}
+  .root .card{background:transparent;border-style:dashed}
+
+  .repos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .repo{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s, transform .2s}
+  .repo:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .repo h3{font:600 16.5px/1.25 var(--display);letter-spacing:-.01em;margin:0}
+  .repo p{margin:0;font-size:15px;color:#2B2F3E}
+  .repo .ref{align-self:flex-start}
+  .repo .stack{border:0;padding:0;margin-top:auto}
+
+  .skills{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .skills div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line)}
+  .skills div:last-child{border:0}
+  .skills dt{font:500 13px var(--mono);color:var(--accent);margin:0}
+  .skills dd{margin:0}
+  .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 28px;margin-top:20px;font:400 14px var(--mono);color:var(--muted)}
+  .facts b{color:var(--ink);font-weight:500}
+  footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--line);font:400 13px var(--mono);color:var(--muted)}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static}
+    .repos{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .log{padding-left:28px}
+    .log::before{left:6px}
+    .commit::before{left:-28px;width:12px;height:12px}
+    .card .head{padding:14px 16px 12px}
+    .msg{padding:0 16px 12px}
+    .diff li{grid-template-columns:26px 1fr;padding-right:14px}
+    .stack{padding:10px 16px}
+    .skills div{grid-template-columns:1fr;gap:2px;padding:12px 16px}
+    .facts{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="layout" id="app"></div>
+<script src="content.js"></script>
+<script>
+const app = document.getElementById("app");
+function render(l){
+  const t = CV[l], c = CV.contacts, L = t.labels;
+  cvSetLang(l);
+  document.title = `${t.name} — ${t.role}`;
+  const nowRe = /(now|сейчас)$/;
+  app.innerHTML = `
+  <aside>
+    <div class="lang" role="group" aria-label="Language">
+      <button aria-pressed="${l==="en"}" data-l="en">EN</button><button aria-pressed="${l==="ru"}" data-l="ru">RU</button>
+    </div>
+    <div>
+      <h1>${esc(t.name)}</h1>
+      <div class="branch" style="margin-top:14px">${esc(t.role)}</div>
+    </div>
+    <p class="lede">${esc(t.lede)}</p>
+    <p class="summary">${esc(t.summary)}</p>
+    <nav class="contacts">
+      <a href="mailto:${c.email}"><span>email</span><span>${c.email}</span></a>
+      <a href="https://github.com/${c.github}"><span>github</span><span>${c.github}</span></a>
+      <a href="https://t.me/${c.telegram}"><span>telegram</span><span>@${c.telegram}</span></a>
+      <a href="#" tabindex="-1" style="pointer-events:none"><span>${l==="ru"?"где":"where"}</span><span>${esc(t.location)}</span></a>
+    </nav>
+  </aside>
+
+  <main>
+    <section>
+      <h2>${esc(L.experience)}</h2>
+      <div class="cmd">$ <b>git log</b> --career --oneline=false</div>
+      <div class="log">
+        ${t.jobs.map((j,i)=>{
+          const live = nowRe.test(j.period);
+          return `
+          <article class="commit ${i===0?"head":""}">
+            <div class="card">
+              <div class="head">
+                <h3>${esc(j.co)}</h3>
+                <div class="refs">
+                  ${i===0?`<span class="ref h">HEAD</span>`:""}
+                  ${live&&i!==0?`<span class="ref h">${esc(L.now)}</span>`:""}
+                  <span class="ref">${esc(j.role)}</span>
+                </div>
+                <div class="meta">${esc(j.period)} · ${esc(j.place)}</div>
+              </div>
+              <p class="msg">${esc(j.intro)}</p>
+              ${j.points.length?`<ul class="diff">${j.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>`:""}
+              <div class="stack">${esc(j.stack)}</div>
+            </div>
+          </article>`}).join("")}
+        <article class="commit root">
+          <div class="card">
+            <div class="head">
+              <h3>${esc(t.origin.label)}</h3>
+              <div class="refs"><span class="ref">initial commit</span></div>
+              <div class="meta">2017 — 2025 · ${l==="ru"?"Москва":"Moscow"}</div>
+            </div>
+            <p class="msg">${esc(t.origin.text)}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>${esc(L.projects)}</h2>
+      <div class="repos">
+        ${t.projects.map(p=>`
+          <article class="repo">
+            <span class="ref">${esc(p.tag)}</span>
+            <h3>${esc(p.name)}</h3>
+            <p>${esc(p.text)}</p>
+            <div class="stack">${esc(p.stack)}</div>
+          </article>`).join("")}
+      </div>
+    </section>
+
+    <section>
+      <h2>${esc(L.skills)}</h2>
+      <dl class="skills">${t.skills.map(s=>`<div><dt>${esc(s.group)}</dt><dd>${esc(s.items)}</dd></div>`).join("")}</dl>
+      <div class="facts">
+        ${t.education.map(e=>`<span><b>${esc(e.what)}</b><br>${esc(e.where)}, ${esc(e.period)}</span>`).join("")}
+        <span><b>${esc(L.languages)}</b><br>${t.languages.map(x=>`${esc(x.name)} ${esc(x.level)}`).join(" · ")}</span>
+      </div>
+    </section>
+
+    <footer>© 2026 ${esc(t.name)} · <a href="mailto:${c.email}">${esc(L.writeMe)} →</a></footer>
+  </main>`;
+  app.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>render(b.dataset.l));
+}
+render(cvLang());
+</script>
+</body>
+</html>
