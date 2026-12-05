@@ -1,5 +1,5 @@
 // Весь текст страницы (index.html) в одном месте. EN — основной язык, RU — перевод.
-// Источник: ~/Documents/Docs/CV-source.html (17.11.2026).
+// Источник: ~/Documents/Docs/Georgii Momdzhi CV.html (05.12.2026).
 // Телефон намеренно не выводим — страница публичная.
 window.CV = {
   contacts: {
@@ -13,12 +13,13 @@ window.CV = {
     name: "Georgii Momdzhi",
     first: "Georgii",
     last: "Momdzhi",
-    role: "Full-stack engineer",
-    stackLine: "React · Next.js · TypeScript · Node.js · Go · Python",
+    role: "Full-stack engineer & team lead",
+    stackLine:
+      "React · Next.js · TypeScript · Node.js · Go · Python · AI-first",
     location: "Chișinău, Moldova",
-    lede: "Trained as an anaesthesiologist. Now I keep production systems alive — payments, infrastructure, incident response and the interfaces on top.",
+    lede: "Trained as an anaesthesiologist. Now I keep production systems alive — payments, infrastructure, incident response — and lead the teams that build them.",
     summary:
-      "Two+ years of commercial full-stack work on TypeScript, React and Next.js. Right now I run payments, backend and infrastructure for a network of 100+ power-bank rental stations, and build internal tools and AI products for a startup. Before that I led a three-person frontend team: architecture, task distribution, code review.",
+      "Two+ years of commercial full-stack work on TypeScript, React and Next.js. I have led teams of up to six engineers — frontend, backend, DevOps — and owned the whole cycle: requirements, architecture and stack, CI/CD, production support and talking to clients. I build AI-first: coding agents in planning, implementation, review and testing, and AI products shipped to production. Right now I run payments, backend and infrastructure for a network of 100+ power-bank rental stations.",
     origin: {
       label: "Before code",
       text: "MD from Moscow State University of Medicine and Dentistry, then a residency in anaesthesiology and critical care. Watching vital signs, acting fast when they drop, writing it all down — the same job I do for servers now.",
@@ -88,17 +89,19 @@ window.CV = {
       },
       {
         co: "Bankai",
-        role: "Full-stack / DevOps engineer",
+        role: "Team lead, full-stack / DevOps",
         period: "Jun 2026 — Dec 2026",
         place: "remote · NDA",
         stack:
-          "Python (FastAPI, Celery), Next.js 16, TypeScript, Go, PostgreSQL, Redis, Docker",
+          "Python (FastAPI, Celery), Next.js 16, TypeScript, Go, PHP, PostgreSQL, Redis, Docker, Gitea CI, OpenRouter",
         intro:
-          "Sole developer for a startup with 10+ production services, from spec to production. Cut infrastructure costs by ~$1,800/month.",
+          "Internal products and infrastructure for a startup with 10+ production services. Led a team of six — 3 frontend, 2 backend, 1 DevOps — from spec to production.",
         points: [
-          "IoT rental backend: real-time telemetry over WebSockets, multi-tenant admin; closed a security incident and hardened the stack.",
-          "Ran the fleet: Docker, monitoring with alerts, managed PostgreSQL, runtime upgrades closing active CVEs.",
-          "Side tooling: domain panel (registrar + Cloudflare APIs), team VPN provisioning, balance alerts.",
+          "Ran the team: architecture decisions, task breakdown, code review, delivery planning, alignment with stakeholders.",
+          "Set the stack and the process: Next.js / TypeScript frontends, Python and Go services, PostgreSQL / Redis, Docker, pull-based deploys — CI holds no keys to production.",
+          "Brought AI-first workflows to the team: coding agents for planning, implementation, review and testing, under shared conventions and guardrails.",
+          "Cut infrastructure costs by ~$1,800/month through server consolidation; moved to managed PostgreSQL and closed active CVEs.",
+          "Also shipped: an access-inventory panel replacing records spread over four servers, an IoT rental backend with real-time telemetry, an in-house YellowTDS fork now running as the main TDS.",
         ],
       },
       {
@@ -107,11 +110,13 @@ window.CV = {
         period: "Oct 2025 — May 2026",
         place: "remote",
         stack:
-          "Next.js 16, React 19, TypeScript, Tailwind 4, Three.js, 8th Wall, NestJS",
+          "Next.js 16, React 19, TypeScript, Tailwind 4, Zustand, TanStack Query, Auth.js, Three.js / 8th Wall, NestJS, PostgreSQL, Docker",
         intro:
-          "Led a team of three: architecture, task distribution, code review, the quality bar.",
+          "Led a team of three developers and was the main point of contact for clients.",
         points: [
-          "Bulk SMS platform, AR glasses try-on in the browser, e-commerce for a construction company (~170 typed modules, 70+ components), studio and furniture shops on the App Router.",
+          "Owned the architecture, broke work into tasks, ran code reviews and set the quality bar; onboarded developers and kept shared conventions.",
+          "Gathered and scoped requirements, estimated work, agreed priorities and deadlines, demoed increments and turned feedback into tasks.",
+          "Ran several client projects in parallel: a bulk-SMS platform with real-time delivery tracking, AR glasses try-on (Glassify), e-commerce and catalogue sites — EcoTech, EsteTikka, Arooma.",
         ],
       },
       {
@@ -190,6 +195,11 @@ window.CV = {
           "Node.js, Express, NestJS, Hono, FastAPI, Celery, REST, GraphQL, Zod, LLM APIs",
       },
       {
+        group: "AI",
+        items:
+          "AI-first development with coding agents, agentic workflow design, AI agents in production (vision-driven browser automation), LLM APIs (OpenRouter), prompt engineering",
+      },
+      {
         group: "Data",
         items: "PostgreSQL, MySQL / RDS, Redis, Drizzle, Sanity, S3",
       },
@@ -201,6 +211,11 @@ window.CV = {
       {
         group: "Ops",
         items: "Docker, GitHub Actions, Gitea CI, Linux, Nginx, Vitest, Biome",
+      },
+      {
+        group: "Leadership",
+        items:
+          "Teams of up to 6 engineers, full development lifecycle, architecture and stack decisions, planning, code review, client communication",
       },
       { group: "Also", items: "Swift / SwiftUI, Three.js, 8th Wall XR, Expo" },
     ],
@@ -228,12 +243,13 @@ window.CV = {
     name: "Георгий Момджи",
     first: "Георгий",
     last: "Момджи",
-    role: "Full-stack инженер",
-    stackLine: "React · Next.js · TypeScript · Node.js · Go · Python",
+    role: "Full-stack инженер и тимлид",
+    stackLine:
+      "React · Next.js · TypeScript · Node.js · Go · Python · AI-first",
     location: "Кишинёв, Молдова",
-    lede: "По образованию анестезиолог. Теперь держу в живых продакшен: платежи, инфраструктура, разбор инцидентов и интерфейсы поверх всего этого.",
+    lede: "По образованию анестезиолог. Теперь держу в живых продакшен — платежи, инфраструктура, разбор инцидентов — и веду команды, которые его строят.",
     summary:
-      "Больше двух лет коммерческой full-stack разработки на TypeScript, React и Next.js. Сейчас веду платежи, бэкенд и инфраструктуру сети из 100+ станций аренды пауэрбанков и делаю внутренние инструменты и AI-продукты для стартапа. До этого руководил фронтенд-командой из трёх человек: архитектура, распределение задач, код-ревью.",
+      "Больше двух лет коммерческой full-stack разработки на TypeScript, React и Next.js. Руководил командами до шести инженеров — фронтенд, бэкенд, DevOps — и вёл весь цикл: требования, архитектура и выбор стека, CI/CD, поддержка прода и общение с клиентами. Работаю AI-first: агенты в планировании, разработке, ревью и тестах, AI-продукты в продакшене. Сейчас веду платежи, бэкенд и инфраструктуру сети из 100+ станций аренды пауэрбанков.",
     origin: {
       label: "До кода",
       text: "Лечфак МГМСУ, затем ординатура по анестезиологии и реаниматологии. Следить за показателями, быстро действовать, когда они падают, и всё записывать — та же работа, что я сейчас делаю с серверами.",
@@ -303,17 +319,19 @@ window.CV = {
       },
       {
         co: "Bankai",
-        role: "Full-stack / DevOps инженер",
+        role: "Тимлид, full-stack / DevOps",
         period: "июнь 2026 — дек. 2026",
         place: "удалённо · NDA",
         stack:
-          "Python (FastAPI, Celery), Next.js 16, TypeScript, Go, PostgreSQL, Redis, Docker",
+          "Python (FastAPI, Celery), Next.js 16, TypeScript, Go, PHP, PostgreSQL, Redis, Docker, Gitea CI, OpenRouter",
         intro:
-          "Единственный разработчик в стартапе с 10+ сервисами в проде — от ТЗ до выката. Срезал расходы на инфраструктуру на ~$1 800 в месяц.",
+          "Внутренние продукты и инфраструктура стартапа с 10+ сервисами в проде. Руководил командой из шести человек — 3 фронтенд, 2 бэкенд, 1 DevOps — от ТЗ до выката.",
         points: [
-          "Бэкенд IoT-аренды: телеметрия в реальном времени по WebSocket, мультитенантная админка; закрыл инцидент безопасности и укрепил стек.",
-          "Вёл парк серверов: Docker, мониторинг с алертами, управляемый PostgreSQL, обновления рантаймов против активных CVE.",
-          "Побочные инструменты: панель доменов (регистратор + Cloudflare), выдача VPN команде, алерты по балансам.",
+          "Вёл команду: архитектурные решения, декомпозиция и распределение задач, код-ревью, планирование поставок, согласование со стейкхолдерами.",
+          "Задал стек и процесс: фронтенды на Next.js / TypeScript, сервисы на Python и Go, PostgreSQL / Redis, Docker, pull-деплой — у CI нет ключей от прода.",
+          "Внедрил в команде AI-first подход: агенты для планирования, разработки, ревью и тестов по общим правилам и ограничениям.",
+          "Срезал расходы на инфраструктуру на ~$1 800 в месяц за счёт консолидации серверов; перевёл базу на управляемый PostgreSQL, закрыл активные CVE.",
+          "Ещё сделали: панель учёта доступов вместо записей на четырёх серверах, бэкенд IoT-аренды с телеметрией в реальном времени, собственный форк YellowTDS — теперь основная TDS компании.",
         ],
       },
       {
@@ -322,11 +340,13 @@ window.CV = {
         period: "окт. 2025 — май 2026",
         place: "удалённо",
         stack:
-          "Next.js 16, React 19, TypeScript, Tailwind 4, Three.js, 8th Wall, NestJS",
+          "Next.js 16, React 19, TypeScript, Tailwind 4, Zustand, TanStack Query, Auth.js, Three.js / 8th Wall, NestJS, PostgreSQL, Docker",
         intro:
-          "Вёл команду из трёх человек: архитектура, задачи, код-ревью, планка качества.",
+          "Руководил командой из трёх разработчиков и был основным контактом для клиентов.",
         points: [
-          "Платформа массовых SMS, AR-примерка очков в браузере, магазин строительной компании (~170 типизированных модулей, 70+ компонентов), сайты студии и мебельного магазина на App Router.",
+          "Отвечал за архитектуру, декомпозицию задач, код-ревью и планку качества; онбордил разработчиков и держал общие соглашения.",
+          "Собирал и уточнял требования, оценивал работу, согласовывал приоритеты и сроки, показывал результаты и превращал фидбек в задачи.",
+          "Вёл несколько клиентских проектов параллельно: платформа массовых SMS с отслеживанием доставки, AR-примерка очков (Glassify), магазины и каталоги — EcoTech, EsteTikka, Arooma.",
         ],
       },
       {
@@ -402,6 +422,11 @@ window.CV = {
           "Node.js, Express, NestJS, Hono, FastAPI, Celery, REST, GraphQL, Zod, LLM API",
       },
       {
+        group: "AI",
+        items:
+          "AI-first разработка с агентами, проектирование агентных воркфлоу, AI-агенты в продакшене (автоматизация браузера со зрением), LLM API (OpenRouter), промпт-инжиниринг",
+      },
+      {
         group: "Данные",
         items: "PostgreSQL, MySQL / RDS, Redis, Drizzle, Sanity, S3",
       },
@@ -413,6 +438,11 @@ window.CV = {
       {
         group: "Ops",
         items: "Docker, GitHub Actions, Gitea CI, Linux, Nginx, Vitest, Biome",
+      },
+      {
+        group: "Лидерство",
+        items:
+          "Команды до 6 инженеров, полный цикл разработки, решения по архитектуре и стеку, планирование, код-ревью, общение с клиентами",
       },
       { group: "Ещё", items: "Swift / SwiftUI, Three.js, 8th Wall XR, Expo" },
     ],
